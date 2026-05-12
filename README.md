@@ -11,6 +11,18 @@ Before you begin, ensure your system meets the following requirements:
 
 > *Tip: You can install this on Ubuntu by running `sudo apt install build-essential`*
 
+To test the code generation part, running the generated code requires a real-time kernel.
+
+To enable Real-time Ubuntu, run the following:
+
+```bash
+sudo add-apt-repository universe
+sudo apt update
+sudo apt install ubuntu-realtime
+```
+
+After installation, reboot the system for the RT kernel to take effect. After reboot, verify the RT kernel is active by running `uname -r`.
+
 ---
 
 ## Download Instructions
@@ -35,14 +47,7 @@ The software tools and project files are hosted on the **GitHub Releases page**.
 
 ## Project Structure
 
-All the projects used are in **`projects.zip`**. After unzipping, you will get a folder called **`projects`** containing the following sub-folders:
-
-| Folder | Used In |
-|---|---|
-| `drone_design` | Section 4 — *Key Features of MIMOS-Tools* |
-| `FlightControl` | Section 5.1 |
-| `Control_demo` | Section 5.2 |
-| `object-Detection` | Section 5.3 |
+All the projects used are in **`projects.zip`**. After unzipping, you will get a folder called **`projects`** containing the following sub-folders: `drone_design`, `FlightControl`, `Control_demo`, `object-Detection`.
 
 To open a project, choose **File → Open Project**, navigate to the project directory, and double-click the **`project.ini`** file.
 
@@ -66,7 +71,7 @@ In the left panel of the main window, there are **three main tabs**:
 
 ## Reproducing Figures
 
-### Figure 4 — *Simulation & Predicate Monitor* (Project: `drone_design`)
+### Figure 4 (a) and (b) — *Simulation & Predicate Monitor* (Project: `drone_design`)
 
 1. Open the project **`drone_design`**.
 2. In the main modelling tab, click the **Simulate** button in the toolbar.
@@ -79,7 +84,7 @@ In the left panel of the main window, there are **three main tabs**:
 
 ---
 
-### Figure 6 — *Assertion and Abstraction* (Project: `drone_design`)
+### Figure 4(d) — *Assertion and Abstraction* (Project: `drone_design`)
 
 1. In the main modelling tab, click the **Assertion and Abstraction** button in the toolbar.
 2. Set the parameters to **`40000`** and **`4`** respectively.
@@ -87,33 +92,16 @@ In the left panel of the main window, there are **three main tabs**:
 
 ---
 
-### Figure 7 — *Scheduler / Gantt Chart* (Project: `drone_design`)
-
-1. In the project tree on the left, double-click **Scheduler** to open the scheduler configuration tab.
-2. Under **Platform** settings, configure **4 cores**.
-3. Select the **Global RM** scheduling policy.
-4. Choose **Simulation** mode for the analysis and run the simulation.
-   - *A Gantt chart will be displayed.*
-
----
-
-### Figure 9 — *FlightControl Simulation* (Project: `FlightControl`)
-
-- **Figures (b), (c), (d):** Run the simulation and double-click the display windows named **`h`**, **`vz`**, and **`va`** respectively.
-- **Figure (e):** Click the **E2E** button on the toolbar and select the **source and sink node pair**.
-
----
-
-### Section 5.2 — *Symbolic Execution* (Project: `Control_demo`)
+### *Symbolic Execution* (Project: `Control_demo`)
 
 1. Click the **SE** button to open the **"Symbolic State Tree"** window.
 2. Click **"Check All"** to get the symbolic execution result.
 
-<img width="3332" height="1756" alt="symbolic_tree" src="https://github.com/user-attachments/assets/6901dc6b-d4f4-4922-86e9-3613a7daaa13" />
+<img width="800" alt="symbolic_tree" src="https://github.com/user-attachments/assets/6901dc6b-d4f4-4922-86e9-3613a7daaa13" />
 
 ---
 
-### Section 5.3 — *Object Detection* (Project: `object-Detection`)
+### *Object Detection* (Project: `object-Detection`)
 
 *Please use the **Interactive Simulation** button this time.*
 
@@ -121,7 +109,7 @@ In the left panel of the main window, there are **three main tabs**:
 
 **Step 1 — Build Darknet from source**
 
-Visit the official installation page: https://pjreddie.com/darknet/install/
+Visit the official installation page: <https://pjreddie.com/darknet/install/>
 
 Then build it from source by running:
 
@@ -136,11 +124,11 @@ After a successful build, the darknet directory will contain the required files:
 **Step 2 — Set the Project Libraries path**
 
 1. **Right-click** the project name in the main window and open **"Project Libraries"**.
-2. Set the **Path** to the **root of the compiled darknet directory** — i.e., the folder that directly contains **`include/`**, **`libdarknet.a`**, and **`libdarknet.so`**.
+2. Set the **Path** to the **root of the compiled darknet directory** — i.e., the folder that directly contains **`include/`**, **`libdarknet.a`**, and **`libdarknet.so`**:
 
-```
-/your/absolute/path/to/darknet
-```
+   ```
+   /your/absolute/path/to/darknet
+   ```
 
 ---
 
@@ -150,34 +138,28 @@ After a successful build, the darknet directory will contain the required files:
 
 Inside the project's **`code`** folder, you will find three directories: **`imgs`**, **`object_detector`**, and **`res-imgs`**.
 
-Locate the following two header files and update their path variables:
+Locate the following two header files and update their path variables.
 
----
-
-### **1. Update `Camera.h`**
+### 1. Update `Camera.h`
 
 - Open **`Camera.h`** and locate the **`folderPath`** variable.
-- Replace the string with the **absolute path** to the **`imgs`** folder on your local machine.
+- Replace the string with the **absolute path** to the **`imgs`** folder on your local machine:
 
-```cpp
-std::string folderPath = "/your/absolute/path/to/code/imgs";
-```
+  ```cpp
+  std::string folderPath = "/your/absolute/path/to/code/imgs";
+  ```
 
----
-
-### **2. Update `Roi_Network.h`**
+### 2. Update `Roi_Network.h`
 
 - Open **`Roi_Network.h`** and locate the following two variables:
   - **`outputFolderPath`** — Replace with the absolute path to the **`res-imgs`** folder.
   - **`cfgFilesPath`** — Replace with the absolute path to the **`object_detector`** folder.
 
-> ***Important:*** *You **MUST** leave the trailing slash (`/`) at the end of the `cfgFilesPath` string for the program to load the configuration files correctly.*
+  > ***Important:*** *You **MUST** leave the trailing slash (`/`) at the end of the `cfgFilesPath` string for the program to load the configuration files correctly.*
 
-```cpp
-string cfgFilesPath = "/your/absolute/path/to/code/object_detector/";
-```
-
----
+  ```cpp
+  string cfgFilesPath = "/your/absolute/path/to/code/object_detector/";
+  ```
 
 ---
 
