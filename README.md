@@ -1,19 +1,66 @@
 # MIMOS-Tools
 
+MIMOS-Tools is a toolchain for modeling, simulating, verifying, analyzing, and generating code for embedded systems.
+
+- **Website and case studies:** <https://uu-mimos.github.io>
+- **User manual:** [`Software_manual.pdf`](Software_manual.pdf)
+
 ---
 
-## Prerequisites
+## Download
 
-Before you begin, ensure your system meets the following requirements:
+The tool and the example projects are on the [**Releases page**](https://github.com/uu-mimos/MIMOS-Tools/releases). Open the latest release, expand **Assets**, and download the package for your system and **`projects.zip`**.
 
-- **Operating System:** Ubuntu
-- **Dependencies:** A GCC toolchain with C++ support (`g++`) must be pre-installed.
+| System | File | Start |
+|---|---|---|
+| Windows 10 or 11, 64 bit | **`MIMOS-Tools-Windows.zip`** | Double-click `MIMOS\MIMOS.exe` |
+| macOS 15 or newer, Apple silicon | **`MIMOS-Tools-macOS.zip`** | Open `MIMOS.app` |
+| Ubuntu 22.04 or newer, 64 bit | **`MIMOS-Tools-Ubuntu.zip`** | Run `./MIMOS/bin/MIMOS` |
 
-> *Tip: You can install this on Ubuntu by running `sudo apt install build-essential`*
+Unzip the file and start the program. Java is included, and there is no installer.
 
-To test the code generation part, running the generated code requires a real-time kernel.
+- **Windows** may show a warning at the first start, because the program is not signed. Click **More info** and then **Run anyway**.
+- **macOS** blocks programs that are not signed. Run `xattr -dr com.apple.quarantine MIMOS.app` once in a terminal before the first start.
 
-To enable Real-time Ubuntu, run the following:
+---
+
+## C++ Compiler
+
+You need a compiler if a project contains C++ code. Java code works without one. `g++` is needed for simulation, and `clang++` is needed for symbolic execution.
+
+### Windows
+
+1. Install [MSYS2](https://www.msys2.org) and keep the default folder `C:\msys64`.
+2. Run this command in the **UCRT64** terminal that opens at the end of the installation.
+
+   ```
+   pacman -S mingw-w64-ucrt-x86_64-gcc
+   ```
+
+3. Press the Windows key, type *environment variables*, and open **Edit environment variables for your account**. Select **Path**, click **Edit** and then **New**, and enter `C:\msys64\ucrt64\bin`.
+4. Open a new Command Prompt and check the result with `g++ --version`.
+5. Start MIMOS-Tools again.
+
+For the symbolic execution of C++ code, also run `winget install LLVM.LLVM` and add `C:\Program Files\LLVM\bin` to **Path**. This compiler also needs the **Build Tools for Visual Studio** with the workload *Desktop development with C++*.
+
+### macOS
+
+```bash
+xcode-select --install
+```
+
+### Ubuntu
+
+```bash
+sudo apt update
+sudo apt install g++ clang
+```
+
+---
+
+## Real-Time Kernel
+
+You only need this to run generated code. To enable Real-time Ubuntu, run the following:
 
 ```bash
 sudo add-apt-repository universe
@@ -25,31 +72,23 @@ After installation, reboot the system for the RT kernel to take effect. After re
 
 ---
 
-## Download Instructions
-
-The software tools and project files are hosted on the **GitHub Releases page**. To download them:
-
-1. On the main page of this repository, look at the right sidebar and click on **Releases**.
-2. Find the latest release (**Tools_and_Projects**) and expand the **Assets** section at the bottom.
-3. Download the following two `.zip` files to your local machine:
-   - **`MIMOS-Tools-Ubuntu.zip`**
-   - **`projects.zip`**
-
----
-
-## Running the Software
-
-1. Extract the downloaded **`MIMOS-Tools-Ubuntu.zip`** file.
-2. Open your terminal and navigate to the **`bin/`** directory inside the extracted folder.
-3. Run the executable file: `./mimos-desktop`
-
----
-
 ## Project Structure
 
-All the projects used are in **`projects.zip`**. After unzipping, you will get a folder called **`projects`** containing the following sub-folders: `drone_design`, `FlightControl`, `Control_demo`, `object-Detection`.
+All the projects used are in **`projects.zip`**. After unzipping, you will get a folder called **`projects`** containing the following sub-folders:
 
-To open a project, choose **File → Open Project**, navigate to the project directory, and double-click the **`project.ini`** file.
+| Folder | Language | Content |
+|---|---|---|
+| `drone_design` | C++ | Altitude controller of a drone |
+| `FlightControl` | Java | Flight controller of an aircraft |
+| `Control_demo` | Java | Railway signaling controller |
+| `Pacemaker` | Java | Pacemaker and heart |
+| `Camera_pipeline` | C++ | Perception pipeline of a car |
+| `Object-Detection` | C++ | Object detection with a neural network, needs Darknet |
+| `variants` | | Other designs of these systems |
+
+On macOS and Ubuntu, the path of a C++ project must not contain spaces.
+
+To open a project, choose **File → Open**, navigate to the project directory, and double-click the **`project.ini`** file.
 
 ![file_select](https://github.com/user-attachments/assets/9bf6147b-cb41-4d7c-b2ef-aeccc07b00e9)
 
@@ -76,7 +115,7 @@ In the left panel of the main window, there are **three main tabs**:
 1. Open the project **`drone_design`**.
 2. In the main modelling tab, click the **Simulate** button in the toolbar.
    - *A progress bar will appear in the bottom-right corner; when it disappears, the simulation is complete.*
-3. To view simulation outputs, double-click the display node named **`height`**.
+3. To view simulation outputs, double-click the display node named **`Height`**.
    - *This will open the visualization window showing the waveforms.*
 4. To view predicate monitor results, click the **Predicate Monitor** button in the main toolbar.
    - *The "Predicate Monitor" window will open and begin displaying the predicate evaluation timeline dynamically, showing the true/false status as it changes over time.*
@@ -101,11 +140,11 @@ In the left panel of the main window, there are **three main tabs**:
 
 ---
 
-### *Object Detection* (Project: `object-Detection`)
+### *Object Detection* (Project: `Object-Detection`)
 
 *Please use the **Interactive Simulation** button this time.*
 
-> **Note:** This project requires **Darknet** to be built from source before running.
+> **Note:** This project runs on Ubuntu and requires **Darknet** to be built from source before running.
 
 **Step 1 — Build Darknet from source**
 
@@ -123,7 +162,7 @@ After a successful build, the darknet directory will contain the required files:
 
 **Step 2 — Set the Project Libraries path**
 
-1. **Right-click** the project name in the main window and open **"Project Libraries"**.
+1. **Right-click** the project name in the main window and open **"Libraries Settings"**.
 2. Set the **Path** to the **root of the compiled darknet directory** — i.e., the folder that directly contains **`include/`**, **`libdarknet.a`**, and **`libdarknet.so`**:
 
    ```
